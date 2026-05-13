@@ -37,3 +37,7 @@ gsap-performance
 gsap-frameworks
   Vue, Svelte, and other frameworks: lifecycle, when to create/kill tweens and ScrollTriggers, scoping selectors, cleanup on unmount.
   Triggers: Vue, Svelte, Nuxt, SvelteKit, framework, lifecycle, onMounted, onUnmounted.
+
+grant-matching
+  Grant discovery and matching for US-based early-stage creative and media businesses. Covers federal (NEA, SBA, SBIR), corporate (Comcast RISE, FedEx, Amber Grant, Hello Alice), state arts councils, foundation grants, and city programs. Organized by need: equipment, office/studio space, and marketing. Includes application tips, aggregator resources, and red flags.
+  Triggers: grant, funding, small business grant, creative grant, media grant, arts grant, equipment grant, marketing grant, office space grant, non-dilutive funding, free money, grant application, apply for grant, NEA, SBA grant, Comcast RISE, FedEx grant, Amber Grant, arts council, foundation grant.

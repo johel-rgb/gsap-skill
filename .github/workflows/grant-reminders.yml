@@ -1,0 +1,41 @@
+name: Daily Grant Deadline Check
+
+on:
+  schedule:
+    # Runs every day at 9:00 AM UTC (5 AM ET / 2 AM PT)
+    - cron: '0 9 * * *'
+  # Allow manual trigger from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to commit the updated lastUpdated date
+  issues: write     # needed to create deadline reminder issues
+
+jobs:
+  check-deadlines:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run deadline check
+        run: node .github/scripts/check-deadlines.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+
+      - name: Commit updated lastUpdated date
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || (
+            git add tools/grant-tracker/grants.js &&
+            git commit -m "chore: daily grant data refresh $(date +%Y-%m-%d)" &&
+            git push
+          )

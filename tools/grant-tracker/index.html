@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grant Tracker — Porcelain Studios</title>
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --border: #e8e5dd;
+      --text: #1c1a17;
+      --muted: #6e6b63;
+      --accent: #1c1a17;
+      --accent-inv: #ffffff;
+      --tag-bg: #eeebe3;
+      --green: #2a6348;  --green-l: #e6f4ed;
+      --yellow: #a06b00; --yellow-l: #fef5e0;
+      --red: #b53030;    --red-l: #fceaea;
+      --blue: #1a4d7c;   --blue-l: #e8f0fa;
+      --sidebar: 256px;
+      --header: 56px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; }
+
+    /* ── Header ── */
+    header { height: var(--header); background: var(--accent); color: var(--accent-inv); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; position: sticky; top: 0; z-index: 50; gap: 16px; }
+    .brand { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand-sub  { font-size: 11px; opacity: 0.5; }
+    .header-stats { display: flex; gap: 20px; }
+    .hstat { text-align: right; }
+    .hstat-v { display: block; font-size: 18px; font-weight: 700; line-height: 1; }
+    .hstat-l { font-size: 10px; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.6px; }
+    .header-actions { display: flex; gap: 8px; }
+    .hbtn { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white; transition: background .12s; white-space: nowrap; }
+    .hbtn:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── Update bar ── */
+    .update-bar { background: var(--green-l); border-bottom: 1px solid #b8dcc9; padding: 7px 20px; font-size: 12px; color: var(--green); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    /* ── Layout ── */
+    .layout { display: flex; min-height: calc(100vh - var(--header) - 33px); }
+
+    /* ── Sidebar ── */
+    aside { width: var(--sidebar); flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 16px 14px; position: sticky; top: calc(var(--header) + 33px); height: calc(100vh - var(--header) - 33px); overflow-y: auto; }
+    .fg { margin-bottom: 20px; }
+    .fg-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); margin-bottom: 7px; display: block; }
+    .search { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: var(--bg); color: var(--text); outline: none; }
+    .search:focus { border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { padding: 3px 9px; border-radius: 100px; font-size: 12px; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--muted); user-select: none; transition: all .12s; }
+    .chip:hover { border-color: #999; color: var(--text); }
+    .chip.on { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
+
+    /* ── Main ── */
+    main { flex: 1; min-width: 0; padding: 20px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
+    .result-count { font-size: 13px; color: var(--muted); }
+    .sort-sel { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; background: var(--surface); color: var(--text); cursor: pointer; outline: none; }
+
+    /* ── Grid ── */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+
+    /* ── Card ── */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .15s, border-color .15s; }
+    .card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.09); border-color: #bbb; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .card-name { font-size: 14px; font-weight: 600; line-height: 1.3; flex: 1; }
+    .card-amount { font-size: 13px; font-weight: 700; color: var(--green); white-space: nowrap; }
+    .card-funder { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag { padding: 2px 7px; border-radius: 100px; font-size: 10px; background: var(--tag-bg); color: var(--muted); }
+
+    /* deadline badges */
+    .dl { padding: 2px 7px; border-radius: 100px; font-size: 10px; font-weight: 600; }
+    .dl-urgent { background: var(--red-l);    color: var(--red); }
+    .dl-soon   { background: var(--yellow-l); color: var(--yellow); }
+    .dl-ok     { background: var(--green-l);  color: var(--green); }
+    .dl-roll   { background: var(--blue-l);   color: var(--blue); }
+
+    /* status badges */
+    .sb { padding: 2px 7px; border-radius: 100px; font-size: 10px; font-weight: 600; }
+    .sb-not-started  { background: #f2f2f2; color: #999; }
+    .sb-researching  { background: var(--blue-l);   color: var(--blue); }
+    .sb-drafting     { background: var(--yellow-l); color: var(--yellow); }
+    .sb-submitted    { background: #e7edfe; color: #2348b8; }
+    .sb-awarded      { background: var(--green-l);  color: var(--green); }
+    .sb-rejected     { background: var(--red-l);    color: var(--red); }
+    .sb-not-eligible { background: #f2f2f2; color: #bbb; }
+
+    /* relevance left border */
+    .rel-high   { border-left: 3px solid var(--green); }
+    .rel-medium { border-left: 3px solid var(--yellow); }
+    .rel-low    { border-left: 3px solid #ddd; }
+
+    /* ── Empty ── */
+    .empty { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty h3 { margin-bottom: 6px; font-size: 16px; }
+
+    /* ── Drawer ── */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200; display: flex; align-items: flex-start; justify-content: flex-end; }
+    .drawer { background: var(--surface); width: 520px; max-width: 100%; height: 100vh; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; animation: slideIn .18s ease; }
+    @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .close-btn { align-self: flex-end; background: none; border: none; cursor: pointer; font-size: 18px; color: var(--muted); padding: 2px; line-height: 1; }
+    .close-btn:hover { color: var(--text); }
+    .d-funder { font-size: 11px; color: var(--muted); }
+    .d-title  { font-size: 19px; font-weight: 700; line-height: 1.3; }
+    .d-amount { font-size: 22px; font-weight: 800; color: var(--green); }
+    .d-meta   { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .d-cycle  { font-size: 11px; color: var(--muted); }
+    .d-sec-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); margin-bottom: 5px; }
+    .d-sec p, .d-sec ul { font-size: 13px; line-height: 1.6; }
+    .d-sec ul { padding-left: 16px; }
+    .d-sec ul li { margin-bottom: 2px; }
+
+    /* ── Dual action buttons ── */
+    .action-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-website { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 9px 16px; border: 1px solid var(--border); border-radius: 8px; transition: all .12s; background: var(--bg); }
+    .btn-website:hover { border-color: #999; color: var(--text); background: #ece9e1; }
+    .btn-apply { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--accent-inv); text-decoration: none; padding: 9px 18px; border: none; border-radius: 8px; transition: opacity .12s; background: var(--accent); }
+    .btn-apply:hover { opacity: .82; }
+
+    /* ── Tracker ── */
+    .tracker { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .tr-row { display: flex; flex-direction: column; gap: 5px; }
+    .tr-row label { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .tr-sel, .tr-inp, .tr-ta { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: var(--surface); color: var(--text); font-family: inherit; outline: none; }
+    .tr-sel:focus, .tr-inp:focus, .tr-ta:focus { border-color: var(--accent); }
+    .tr-ta { resize: vertical; min-height: 72px; }
+    .save-btn { background: var(--accent); color: var(--accent-inv); border: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity .12s; }
+    .save-btn:hover { opacity: .82; }
+    .saved-msg { font-size: 12px; color: var(--green); display: none; }
+    .verified { font-size: 11px; color: var(--muted); }
+
+    /* ── Sync modal ── */
+    .sync-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .sync-modal { background: var(--surface); border-radius: 12px; padding: 24px; width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 16px; }
+    .sync-modal h2 { font-size: 16px; font-weight: 700; }
+    .sync-modal p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .sync-textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-family: monospace; min-height: 120px; resize: vertical; outline: none; background: var(--bg); color: var(--text); }
+    .sync-textarea:focus { border-color: var(--accent); }
+    .sync-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sync-btn-primary { flex: 1; background: var(--accent); color: white; border: none; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .sync-btn-secondary { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .sync-note { font-size: 11px; color: var(--muted); }
+
+    /* ── Responsive ── */
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+      .header-stats { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .drawer { width: 100%; }
+      .action-btns { flex-direction: column; }
+      .btn-website, .btn-apply { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-name">Porcelain Studios</span>
+    <span class="brand-sub">Grant Tracker · NYC Photo &amp; Video · Minority-Owned</span>
+  </div>
+  <div class="header-stats" id="hStats"></div>
+  <div class="header-actions">
+    <button class="hbtn" id="exportBtn">⬆ Export</button>
+    <button class="hbtn" id="importBtn">⬇ Import</button>
+  </div>
+</header>
+
+<div class="update-bar">
+  <span id="updateMsg"></span>
+  <span id="updateDate"></span>
+</div>
+
+<div class="layout">
+  <aside>
+    <div class="fg">
+      <span class="fg-label">Search</span>
+      <input id="searchBox" class="search" type="text" placeholder="Name, funder, keyword…">
+    </div>
+    <div class="fg">
+      <span class="fg-label">Category</span>
+      <div class="chips" id="catChips"></div>
+    </div>
+    <div class="fg">
+      <span class="fg-label">Application Status</span>
+      <div class="chips" id="statusChips"></div>
+    </div>
+    <div class="fg">
+      <span class="fg-label">Eligibility</span>
+      <div class="chips" id="eligChips"></div>
+    </div>
+    <div class="fg">
+      <span class="fg-label">Match Quality</span>
+      <div class="chips" id="relChips"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <span class="result-count" id="rCount"></span>
+      <select id="sortSel" class="sort-sel">
+        <option value="relevance">Sort: Best Match</option>
+        <option value="deadline">Sort: Deadline (Soonest)</option>
+        <option value="amount">Sort: Amount (Highest)</option>
+        <option value="status">Sort: Status</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<!-- Grant drawer -->
+<div class="overlay" id="overlay" style="display:none">
+  <div class="drawer" id="drawer"></div>
+</div>
+
+<!-- Sync modal -->
+<div class="sync-modal-overlay" id="syncOverlay" style="display:none">
+  <div class="sync-modal" id="syncModal"></div>
+</div>
+
+<script src="grants.js"></script>
+<script>
+/* ── Storage ── */
+const KEY = 'ps-grant-tracker-v1';
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+function persist(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+let tracking = load();
+function getT(id) { return tracking[id] || { status: 'not-started', notes: '', submitted: '', followup: '' }; }
+
+/* ── Config ── */
+const CATS = [
+  { k: 'equipment', l: 'Equipment' }, { k: 'marketing', l: 'Marketing' },
+  { k: 'space', l: 'Studio Space' }, { k: 'production', l: 'Production' },
+  { k: 'photography', l: 'Photography' }, { k: 'film', l: 'Film/Video' },
+  { k: 'general', l: 'General' },
+];
+const STATUSES = [
+  { k: 'not-started', l: 'Not Started' }, { k: 'researching', l: 'Researching' },
+  { k: 'drafting', l: 'Drafting' }, { k: 'submitted', l: 'Submitted' },
+  { k: 'awarded', l: 'Awarded' }, { k: 'rejected', l: 'Rejected' },
+  { k: 'not-eligible', l: 'Not Eligible' },
+];
+const ELIGS = [
+  { k: 'any', l: 'Open to All' }, { k: 'women', l: 'Women-Owned' },
+  { k: 'bipoc', l: 'BIPOC-Owned' }, { k: 'nyc', l: 'NYC-Based' },
+  { k: 'ny-state', l: 'NY State' }, { k: 'nonprofit', l: 'Nonprofit / Fiscal Sponsor' },
+];
+const RELS = [
+  { k: 'high', l: '★ High Match' }, { k: 'medium', l: '◆ Medium Match' }, { k: 'low', l: '○ Low Match' },
+];
+
+/* ── State ── */
+let f = { q: '', cats: [], stats: [], eligs: [], rels: [] };
+let sortBy = 'relevance';
+
+/* ── Helpers ── */
+function dlInfo(d) {
+  if (!d || d === 'rolling') return { lbl: 'Rolling', cls: 'dl-roll', days: 9999 };
+  if (d === 'annual')        return { lbl: 'Annual',  cls: 'dl-roll', days: 365 };
+  const ms = new Date(d) - new Date();
+  const days = Math.ceil(ms / 86400000);
+  if (days < 0)   return { lbl: 'Closed',      cls: 'dl-urgent', days };
+  if (days <= 14) return { lbl: `${days}d left`, cls: 'dl-urgent', days };
+  if (days <= 45) return { lbl: `${days}d left`, cls: 'dl-soon',   days };
+  return { lbl: new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), cls: 'dl-ok', days };
+}
+const sLabel = k => ({ 'not-started': 'Not Started', researching: 'Researching', drafting: 'Drafting', submitted: 'Submitted', awarded: 'Awarded', rejected: 'Rejected', 'not-eligible': 'Not Eligible' })[k] || k;
+
+/* ── Filter + Sort ── */
+function filtered() {
+  let list = [...GRANTS];
+  const q = f.q.toLowerCase();
+  if (q) list = list.filter(g =>
+    g.name.toLowerCase().includes(q) || g.funder.toLowerCase().includes(q) ||
+    g.description.toLowerCase().includes(q) || g.fit.toLowerCase().includes(q));
+  if (f.cats.length)  list = list.filter(g => f.cats.some(c  => g.categories.includes(c)));
+  if (f.eligs.length) list = list.filter(g => f.eligs.some(e => g.eligibility.includes(e)));
+  if (f.rels.length)  list = list.filter(g => f.rels.includes(g.relevance));
+  if (f.stats.length) list = list.filter(g => f.stats.includes(getT(g.id).status));
+  const rO = { high: 0, medium: 1, low: 2 };
+  const sO = { submitted: 0, drafting: 1, researching: 2, 'not-started': 3, rejected: 4, 'not-eligible': 5, awarded: 6 };
+  if (sortBy === 'deadline') list.sort((a, b) => dlInfo(a.deadline).days - dlInfo(b.deadline).days);
+  else if (sortBy === 'amount') list.sort((a, b) => b.amountMax - a.amountMax);
+  else if (sortBy === 'status') list.sort((a, b) => (sO[getT(a.id).status] ?? 9) - (sO[getT(b.id).status] ?? 9));
+  else list.sort((a, b) => rO[a.relevance] - rO[b.relevance]);
+  return list;
+}
+
+/* ── Stats ── */
+function renderStats() {
+  const applied   = GRANTS.filter(g => ['submitted','awarded'].includes(getT(g.id).status)).length;
+  const awarded   = GRANTS.filter(g => getT(g.id).status === 'awarded').length;
+  const potential = GRANTS.filter(g => getT(g.id).status === 'not-started' && g.relevance === 'high').reduce((s, g) => s + g.amountMax, 0);
+  document.getElementById('hStats').innerHTML = `
+    <div class="hstat"><span class="hstat-v">${GRANTS.length}</span><span class="hstat-l">Grants</span></div>
+    <div class="hstat"><span class="hstat-v">${applied}</span><span class="hstat-l">Applied</span></div>
+    <div class="hstat"><span class="hstat-v">${awarded}</span><span class="hstat-l">Awarded</span></div>
+    <div class="hstat"><span class="hstat-v">$${(potential/1000).toFixed(0)}K+</span><span class="hstat-l">Potential</span></div>`;
+}
+
+/* ── Filters ── */
+function chip(items, active, group) {
+  return items.map(({ k, l }) =>
+    `<span class="chip ${active.includes(k) ? 'on' : ''}" data-key="${k}" data-group="${group}">${l}</span>`
+  ).join('');
+}
+function renderFilters() {
+  document.getElementById('catChips').innerHTML    = chip(CATS,    f.cats,  'cats');
+  document.getElementById('statusChips').innerHTML = chip(STATUSES,f.stats, 'stats');
+  document.getElementById('eligChips').innerHTML   = chip(ELIGS,   f.eligs, 'eligs');
+  document.getElementById('relChips').innerHTML    = chip(RELS,    f.rels,  'rels');
+}
+
+/* ── Grid ── */
+function renderGrid() {
+  const list = filtered();
+  document.getElementById('rCount').textContent = `${list.length} of ${GRANTS.length} grants`;
+  if (!list.length) {
+    document.getElementById('grid').innerHTML = '<div class="empty"><h3>No grants match your filters</h3><p>Try widening your filters.</p></div>';
+    return;
+  }
+  document.getElementById('grid').innerHTML = list.map(g => {
+    const t = getT(g.id); const dl = dlInfo(g.deadline);
+    return `
+      <div class="card rel-${g.relevance}" data-id="${g.id}">
+        <div class="card-top">
+          <div><div class="card-name">${g.name}</div><div class="card-funder">${g.funder}</div></div>
+          <div class="card-amount">${g.amount}</div>
+        </div>
+        <div class="card-desc">${g.description}</div>
+        <div class="card-foot">
+          <div class="tags">${g.categories.slice(0,3).map(c=>`<span class="tag">${c}</span>`).join('')}</div>
+          <div style="display:flex;gap:5px;align-items:center">
+            <span class="dl ${dl.cls}">${dl.lbl}</span>
+            <span class="sb sb-${t.status}">${sLabel(t.status)}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ── Drawer ── */
+function openDrawer(id) {
+  const g = GRANTS.find(x => x.id === id); if (!g) return;
+  const t = getT(id); const dl = dlInfo(g.deadline);
+  document.getElementById('drawer').innerHTML = `
+    <button class="close-btn" id="closeBtn">✕</button>
+    <div>
+      <div class="d-funder">${g.funder}</div>
+      <div class="d-title">${g.name}</div>
+      <div class="d-meta">
+        <span class="d-amount">${g.amount}</span>
+        <span class="dl ${dl.cls}">${dl.lbl}</span>
+        ${g.cycle ? `<span class="d-cycle">${g.cycle}</span>` : ''}
+      </div>
+    </div>
+    <div class="d-sec"><div class="d-sec-title">About</div><p>${g.description}</p></div>
+    <div class="d-sec"><div class="d-sec-title">Why it fits Porcelain Studios</div><p>${g.fit}</p></div>
+    <div class="d-sec"><div class="d-sec-title">Requirements</div><ul>${g.requirements.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    ${g.tips ? `<div class="d-sec"><div class="d-sec-title">Application Tips</div><p>${g.tips}</p></div>` : ''}
+
+    <div class="action-btns">
+      <a href="${g.url}" target="_blank" rel="noopener" class="btn-website">Visit Website ↗</a>
+      <a href="${g.applyUrl || g.url}" target="_blank" rel="noopener" class="btn-apply">Apply Now →</a>
+    </div>
+
+    <div>
+      <div class="d-sec-title" style="margin-bottom:8px">Track This Application</div>
+      <div class="tracker">
+        <div class="tr-row">
+          <label>Status</label>
+          <select id="trStatus" class="tr-sel">${STATUSES.map(s=>`<option value="${s.k}" ${t.status===s.k?'selected':''}>${s.l}</option>`).join('')}</select>
+        </div>
+        <div class="tr-row"><label>Date Submitted</label><input type="date" id="trSubmitted" class="tr-inp" value="${t.submitted||''}"></div>
+        <div class="tr-row"><label>Follow-up / Decision Date</label><input type="date" id="trFollowup" class="tr-inp" value="${t.followup||''}"></div>
+        <div class="tr-row"><label>Notes (contacts, login, draft progress…)</label><textarea id="trNotes" class="tr-ta">${t.notes||''}</textarea></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="save-btn" id="saveBtn">Save</button>
+          <span class="saved-msg" id="savedMsg">✓ Saved</span>
+        </div>
+      </div>
+    </div>
+    <div class="verified">Last verified: ${g.lastVerified}</div>`;
+
+  document.getElementById('closeBtn').onclick = closeDrawer;
+  document.getElementById('saveBtn').onclick = () => {
+    tracking[id] = {
+      status:    document.getElementById('trStatus').value,
+      notes:     document.getElementById('trNotes').value,
+      submitted: document.getElementById('trSubmitted').value,
+      followup:  document.getElementById('trFollowup').value,
+    };
+    persist(tracking);
+    const m = document.getElementById('savedMsg');
+    m.style.display = 'inline';
+    setTimeout(() => m.style.display = 'none', 2000);
+    renderGrid(); renderStats();
+  };
+  document.getElementById('overlay').style.display = 'flex';
+}
+function closeDrawer() { document.getElementById('overlay').style.display = 'none'; }
+
+/* ── Export / Import ── */
+function showExport() {
+  const json = JSON.stringify(tracking, null, 2);
+  document.getElementById('syncModal').innerHTML = `
+    <h2>⬆ Export Tracking Data</h2>
+    <p>Copy this JSON and share it with your partner via email, Slack, or Notes. They paste it into Import to sync your progress.</p>
+    <textarea class="sync-textarea" id="exportJson" readonly>${json}</textarea>
+    <div class="sync-btns">
+      <button class="sync-btn-primary" id="copyExport">Copy to Clipboard</button>
+      <button class="sync-btn-secondary" id="closeSync">Close</button>
+    </div>
+    <p class="sync-note">Tip: Share this whenever one of you updates a grant status so you're both in sync.</p>`;
+  document.getElementById('syncOverlay').style.display = 'flex';
+  document.getElementById('copyExport').onclick = () => {
+    navigator.clipboard.writeText(json).then(() => {
+      document.getElementById('copyExport').textContent = '✓ Copied!';
+      setTimeout(() => document.getElementById('copyExport').textContent = 'Copy to Clipboard', 2000);
+    });
+  };
+  document.getElementById('closeSync').onclick = closeSyncModal;
+}
+
+function showImport() {
+  document.getElementById('syncModal').innerHTML = `
+    <h2>⬇ Import Tracking Data</h2>
+    <p>Paste your partner's exported JSON below to sync their grant progress into your tracker. This will <strong>merge</strong> their updates with yours — it will not erase entries you've already saved.</p>
+    <textarea class="sync-textarea" id="importJson" placeholder="Paste JSON here…"></textarea>
+    <div class="sync-btns">
+      <button class="sync-btn-primary" id="doImport">Import &amp; Merge</button>
+      <button class="sync-btn-secondary" id="closeSync">Cancel</button>
+    </div>
+    <p class="sync-note">Merge rule: if both of you tracked the same grant, the imported version wins. Export your own data first as a backup if needed.</p>`;
+  document.getElementById('syncOverlay').style.display = 'flex';
+  document.getElementById('doImport').onclick = () => {
+    try {
+      const incoming = JSON.parse(document.getElementById('importJson').value.trim());
+      tracking = { ...tracking, ...incoming };
+      persist(tracking);
+      closeSyncModal();
+      renderGrid(); renderStats();
+      alert('✓ Import successful! Grant statuses have been merged.');
+    } catch {
+      alert('Invalid JSON — please check what was pasted and try again.');
+    }
+  };
+  document.getElementById('closeSync').onclick = closeSyncModal;
+}
+
+function closeSyncModal() { document.getElementById('syncOverlay').style.display = 'none'; }
+
+/* ── Events ── */
+document.getElementById('grid').addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (card) openDrawer(card.dataset.id);
+});
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('overlay')) closeDrawer();
+});
+document.getElementById('syncOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('syncOverlay')) closeSyncModal();
+});
+document.querySelector('aside').addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  const { key, group } = chip.dataset;
+  const arr = f[group]; const idx = arr.indexOf(key);
+  if (idx === -1) arr.push(key); else arr.splice(idx, 1);
+  renderFilters(); renderGrid();
+});
+document.getElementById('searchBox').addEventListener('input', e => { f.q = e.target.value; renderGrid(); });
+document.getElementById('sortSel').addEventListener('change', e => { sortBy = e.target.value; renderGrid(); });
+document.getElementById('exportBtn').addEventListener('click', showExport);
+document.getElementById('importBtn').addEventListener('click', showImport);
+
+/* ── Update bar ── */
+document.getElementById('updateMsg').innerHTML =
+  `<strong>${GRANTS.length} grants</strong> — minority-owned, NYC photo &amp; video studio. Green border = high match. Use Export/Import to sync with your partner.`;
+document.getElementById('updateDate').textContent = `Last updated: ${GRANTS_META.lastUpdated}`;
+
+/* ── Init ── */
+renderStats(); renderFilters(); renderGrid();
+</script>
+</body>
+</html>
