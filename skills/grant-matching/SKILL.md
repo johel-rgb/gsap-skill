@@ -1,14 +1,16 @@
 ---
 name: grant-matching
-description: Grant discovery and matching tool for US-based early-stage creative and media businesses. Use when a business needs help finding grants for equipment, office space, marketing, or general operating costs. Covers federal, state, foundation, and corporate grant programs. Trigger terms: grant, funding, small business grant, creative grant, media grant, arts grant, equipment grant, marketing grant, non-dilutive funding.
+description: Grant discovery and matching tool for US-based early-stage creative and media businesses. Specifically tailored for photography and video production studios in NYC (e.g. Porcelain Studios). Use when a business needs help finding grants for equipment, studio space, marketing, or general operating costs. Covers federal, state, foundation, and corporate grant programs. Also references the interactive grant tracker app at tools/grant-tracker/. Trigger terms: grant, funding, small business grant, creative grant, media grant, arts grant, photography grant, film grant, video production grant, equipment grant, marketing grant, non-dilutive funding, NYC grant, NYSCA, NYFA, NEA.
 license: MIT
 ---
 
-# Grant Matching — Creative & Media Businesses (United States)
+# Grant Matching — Photography & Video Production Studios (NYC)
+
+> **Live grant tracker**: `tools/grant-tracker/index.html` — open in any browser for the full interactive dashboard with submission tracking, filters, and daily deadline alerts.
 
 ## When to Use This Skill
 
-Apply when a business owner asks about finding grants, non-dilutive funding, or financial support programs. Optimized for **early-stage creative/media businesses** in the US seeking funds for equipment, office/studio space, and marketing. Adapt eligibility filters based on the user's specific profile (location, ownership, sector).
+Apply when a business owner asks about finding grants, non-dilutive funding, or financial support programs. **Primary profile: early-stage photography & video production studio based in NYC.** Adapt eligibility filters based on ownership (women-owned, BIPOC-owned), borough, and project type (editorial, documentary, branded content).
 
 ---
 
