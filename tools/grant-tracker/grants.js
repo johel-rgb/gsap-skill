@@ -1,11 +1,12 @@
 // Grant database — Porcelain Studios NYC
 // Photography & Video Production · Minority-Owned · Early Stage · NYC-based
-// Update amountMax (number, USD) and deadline (YYYY-MM-DD or "rolling") when verifying.
+// url      = grant information / about page
+// applyUrl = direct link to the application form or application instructions
 
 const GRANTS_META = {
   lastUpdated: "2026-05-13",
   profile: "Minority-Owned Photography & Video Production Studio — NYC — Early Stage",
-  version: "1.1.0"
+  version: "1.2.0"
 };
 
 const GRANTS = [
@@ -26,6 +27,7 @@ const GRANTS = [
     requirements: ["US-based small business", "EIN", "1+ year in business", "Under $1M annual revenue"],
     tips: "Lead with impact and community story. Submit early — the contest receives thousands of entries. Use high-quality behind-the-scenes photos in your profile.",
     url: "https://smallbusiness.fedex.com",
+    applyUrl: "https://smallbusiness.fedex.com/grant-contest.html",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -44,6 +46,7 @@ const GRANTS = [
     requirements: ["US-based small business", "Free account required"],
     tips: "Create a detailed profile right away. Check the dashboard every Monday. The platform also offers free business coaching and resources.",
     url: "https://helloalice.com/grants",
+    applyUrl: "https://helloalice.com/get-started",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -62,6 +65,7 @@ const GRANTS = [
     requirements: ["NASE member", "US-based self-employed or micro-business", "Specific use-of-funds plan"],
     tips: "Be concrete: name the exact equipment you'll buy. Judges respond to specific, measurable outcomes. Apply every quarter — repeat applicants are common winners.",
     url: "https://www.nase.org/benefits/business-grants",
+    applyUrl: "https://www.nase.org/benefits/business-grants",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -80,6 +84,7 @@ const GRANTS = [
     requirements: ["NYC-based project or individual", "Short online application", "Creative or community impact angle"],
     tips: "Keep the application short and bold. Describe one specific awesome thing you'll accomplish with $1K. Judges are volunteers — make them excited.",
     url: "https://www.awesomefoundation.org/en/chapters/nyc",
+    applyUrl: "https://www.awesomefoundation.org/en/chapters/nyc",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -101,6 +106,7 @@ const GRANTS = [
     requirements: ["Women-owned (51%+) US business", "Short written application", "No revenue minimum"],
     tips: "Be personal and specific. Tell your founder story, why you started the studio, and exactly what the $10K would accomplish. Apply every month with a fresh project angle.",
     url: "https://ambergrantsforwomen.com",
+    applyUrl: "https://ambergrantsforwomen.com/apply-for-a-grant",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -119,6 +125,7 @@ const GRANTS = [
     requirements: ["Women-owned (51%+) US business", "Under 100 employees"],
     tips: "Emphasize scalability and growth trajectory. Visa focuses on how the grant accelerates a clear business growth path — connect the dots explicitly.",
     url: "https://www.visa.com/shesnext",
+    applyUrl: "https://www.visa.com/shesnext",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -137,6 +144,7 @@ const GRANTS = [
     requirements: ["Women-owned or women-led business", "US-based", "Free account"],
     tips: "Create a profile and check weekly. Corporate partner programs (often $5K–$10K) open quietly and close fast. Follow @IFundWomen on social for real-time announcements.",
     url: "https://ifundwomen.com",
+    applyUrl: "https://ifundwomen.com/grants",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -155,6 +163,7 @@ const GRANTS = [
     requirements: ["Women or non-binary director", "Nonfiction / documentary project", "Previous completed work samples"],
     tips: "Apply to the Emerging Filmmaker program early in your doc career. Having 1–2 completed short documentaries significantly strengthens the application.",
     url: "https://www.chickeneggpics.org",
+    applyUrl: "https://www.chickeneggpics.org/fund",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -176,6 +185,7 @@ const GRANTS = [
     requirements: ["Minority-owned business (51%+)", "US-based", "1+ year in business", "Under 100 employees"],
     tips: "In the technology needs section, specify production equipment: camera accessories, editing software (DaVinci Resolve Studio, Adobe CC), external storage, or studio lighting. Be specific.",
     url: "https://www.comcastrise.com",
+    applyUrl: "https://www.comcastrise.com/apply",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -194,6 +204,7 @@ const GRANTS = [
     requirements: ["BIPOC filmmaker/producer", "US-based", "Active project in development or production"],
     tips: "The annual NALIP Media Summit is as valuable as the grant — it directly connects minority-owned production companies with brand clients, distributors, and streaming platforms. Budget to attend.",
     url: "https://www.nalip.org",
+    applyUrl: "https://www.nalip.org/grants",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -215,6 +226,7 @@ const GRANTS = [
     requirements: ["NYC-based production company", "Valid Certificate of Insurance", "Active production activity in NYC"],
     tips: "Register immediately at nyc.gov/mome. Once registered, you join a directory of NYC production vendors that MOME actively refers to incoming productions. Also apply for the NYC tax credit program for qualifying productions.",
     url: "https://www.nyc.gov/site/mome/index.page",
+    applyUrl: "https://www.nyc.gov/site/mome/businesses/production-permits.page",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -233,6 +245,7 @@ const GRANTS = [
     requirements: ["NYC-based business", "Valid NYC business license", "EIN", "Varies by specific program"],
     tips: "Call 311 (ask for Small Business Services) or visit nyc.gov/sbs. Free business advisors will match you to programs — including unlisted ones. Bring your latest revenue figures and a one-page business summary.",
     url: "https://www.nyc.gov/site/sbs/businesses/business-funding.page",
+    applyUrl: "https://www.nyc.gov/site/sbs/businesses/business-funding.page",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -251,6 +264,7 @@ const GRANTS = [
     requirements: ["NYC-based business", "Job creation or retention commitment", "Varies by program"],
     tips: "Contact NYC EDC directly via edc.nyc or through the NYC Business Solutions Center. Mention you are a production studio — creative industries often have dedicated program managers.",
     url: "https://edc.nyc/program/business-grants-incentives",
+    applyUrl: "https://edc.nyc/program/business-grants-incentives",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -269,6 +283,7 @@ const GRANTS = [
     requirements: ["Brooklyn-based artist or organization", "EIN or fiscal sponsor for organizations", "Project proposal"],
     tips: "Emphasize community storytelling and your Brooklyn connection. BAC values projects that reflect Brooklyn's diverse communities. Individual artist applications are simpler than organizational ones.",
     url: "https://www.brooklynartscouncil.org/grants",
+    applyUrl: "https://www.brooklynartscouncil.org/grants",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -290,6 +305,7 @@ const GRANTS = [
     requirements: ["NY State-based", "Nonprofit status OR fiscal sponsor (e.g. Fractured Atlas)", "Artistic/cultural merit", "Match funding sometimes required"],
     tips: "Apply through Fractured Atlas (fracturedatlas.org) — takes 2–4 weeks to set up. Frame the application around cultural storytelling and community representation, not commercial production.",
     url: "https://arts.ny.gov/grants",
+    applyUrl: "https://arts.ny.gov/grants",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -308,6 +324,7 @@ const GRANTS = [
     requirements: ["NY State resident", "Individual artist (not a business entity)", "Demonstrated body of work", "Check current year's discipline rotation at nyfa.org"],
     tips: "Apply as an individual founder, not as the business. Portfolio quality is everything. Include published work, editorial features, and client testimonials that demonstrate artistic merit.",
     url: "https://www.nyfa.org/awards-grants/fellowship",
+    applyUrl: "https://www.nyfa.org/awards-grants/fellowship",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -329,6 +346,7 @@ const GRANTS = [
     requirements: ["Photographer or photography-focused organization", "Portfolio submission", "Project proposal with artist statement"],
     tips: "Focus on a cohesive body of work with a clear artistic vision. Documentary and editorial work tends to perform well. The grant is as much a career credential as a funding source.",
     url: "https://aperture.org",
+    applyUrl: "https://aperture.org/grants",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -347,6 +365,7 @@ const GRANTS = [
     requirements: ["Documentary project in development or production", "Director's statement", "Project budget", "Previous work samples", "Distribution or impact strategy"],
     tips: "Apply in development — do not wait until production is complete. Sundance values filmmaker voice and social relevance. Having a distribution plan strengthens the application significantly.",
     url: "https://www.sundance.org/grants-and-fellowships",
+    applyUrl: "https://www.sundance.org/grants-and-fellowships",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -365,6 +384,7 @@ const GRANTS = [
     requirements: ["Documentary project ready for full production", "Public TV distribution plan", "Prior film credits required", "EIN or fiscal sponsor"],
     tips: "Consider ITVS's Diversity Development Fund as a lower-barrier entry point first. The Open Call is very competitive and requires a strong production track record.",
     url: "https://itvs.org/funding",
+    applyUrl: "https://itvs.org/funding/open-call",
     relevance: "low",
     lastVerified: "2026-05-13"
   },
@@ -386,6 +406,7 @@ const GRANTS = [
     requirements: ["Individual US-based artist", "Innovative, risk-taking project proposal", "Demonstrated artistic practice"],
     tips: "Apply as an individual artist (principal). The application emphasizes artistic innovation — describe what's genuinely new about your work, not just its quality.",
     url: "https://creative-capital.org/apply",
+    applyUrl: "https://creative-capital.org/apply",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -404,6 +425,7 @@ const GRANTS = [
     requirements: ["Project in a Knight city or with national community scope", "Community engagement component", "Creative merit"],
     tips: "Frame around 'what will the audience gain' not just 'what will we create.' Knight is a funder of civic engagement through art — lead with impact, close with craft.",
     url: "https://knightfoundation.org/grants",
+    applyUrl: "https://knightfoundation.org/grants",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -425,6 +447,7 @@ const GRANTS = [
     requirements: ["US-based creative project or organization", "Application review (usually 2–4 weeks)", "7% fee on all funds raised"],
     tips: "Apply at fracturedatlas.org today. Once approved, list your project for donations immediately and start using the fiscal sponsor status on every eligible grant application.",
     url: "https://www.fracturedatlas.org/fiscal-sponsorship",
+    applyUrl: "https://www.fracturedatlas.org/fiscal-sponsorship/apply",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -443,6 +466,7 @@ const GRANTS = [
     requirements: ["Active creative professional", "Portfolio review", "Depends on specific program"],
     tips: "Apply for the Creative Residency for funding + Adobe feature visibility. Even without the residency, apply for discounted/free Creative Cloud through Adobe's social impact program.",
     url: "https://www.adobe.com/about-adobe/social-impact.html",
+    applyUrl: "https://www.adobe.com/about-adobe/social-impact/creative-residency.html",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -461,6 +485,7 @@ const GRANTS = [
     requirements: ["Independent media maker or nonprofit", "Social impact content focus", "Project under $1M budget"],
     tips: "Emphasize the social change angle. BAVC funds the story AND the storyteller — show both your mission and your craft.",
     url: "https://bavc.org/grants",
+    applyUrl: "https://bavc.org/grants",
     relevance: "medium",
     lastVerified: "2026-05-13"
   },
@@ -481,7 +506,8 @@ const GRANTS = [
     fit: "This is the single highest-leverage action for a minority-owned studio in NYC. Companies like Google, NBCUniversal, Viacom, JPMorgan Chase, and hundreds of others have mandatory diversity spending targets and actively search for certified MBE production vendors. One corporate contract can be worth $50K–$500K.",
     requirements: ["51%+ minority-owned and operated", "US-based business", "Active business for 1+ year", "Application fee (~$400–$600)", "Annual renewal"],
     tips: "Apply to both NMSDC and the NYC SBS Minority Business certification simultaneously — they accept the same documentation. Once certified, upload your profile to every corporate supplier diversity portal (Ariba, SAP Fieldglass, etc.). This is not a grant but generates far more revenue than grants.",
-    url: "https://nynjmsdc.org/certification",
+    url: "https://nynjmsdc.org",
+    applyUrl: "https://nynjmsdc.org/certification",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -500,6 +526,7 @@ const GRANTS = [
     requirements: ["Minority-owned business (confirmed)", "US-based", "Free registration"],
     tips: "Book a free consultation at the NYC MBDA Business Center immediately. Their advisors know every local, state, and federal funding program available to minority-owned businesses — and they actively make introductions.",
     url: "https://www.mbda.gov/businesscenters",
+    applyUrl: "https://www.mbda.gov/businesscenters",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -518,6 +545,7 @@ const GRANTS = [
     requirements: ["BIPOC filmmaker (director)", "Documentary project in early development", "US-based", "Strong previous work samples"],
     tips: "Apply early. The cohort size is small (8–12 fellows) and the program is highly selective. Lead with a compelling personal story about why this documentary must be made — Firelight funds perspectives, not just films.",
     url: "https://www.firelightmedia.tv/programs/documentary-lab",
+    applyUrl: "https://www.firelightmedia.tv/programs/documentary-lab",
     relevance: "high",
     lastVerified: "2026-05-13"
   },
@@ -535,7 +563,8 @@ const GRANTS = [
     fit: "As a minority-owned studio, Porcelain Studios qualifies for this BIPOC-specific ITVS track — a less competitive pathway than the Open Call. Strong stepping stone toward the full ITVS Open Call in future years.",
     requirements: ["BIPOC filmmaker or production company", "Documentary project in early development", "Public TV distribution intent", "Previous work samples"],
     tips: "The Diversity Development Fund is significantly less competitive than the Open Call. Start here, complete a project, then apply to the Open Call with a track record. ITVS provides feedback to all applicants.",
-    url: "https://itvs.org/funding/diversity-development-fund",
+    url: "https://itvs.org/funding",
+    applyUrl: "https://itvs.org/funding/diversity-development-fund",
     relevance: "medium",
     lastVerified: "2026-05-13"
   }
